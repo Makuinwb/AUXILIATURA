@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>AUXILIATURA</title>
+</head>
+<body>
+    <section>
+        <h1>Ejercicio 1: Sumar dígitos de un número</h1>
+        <p>Escribe un número positivo:</p>
+        <input type="number" id="numeroInput" placeholder="Ejemplo: 1234">
+        <button onclick="probarSumaDigitos()">Probar Ejercicio 1</button>
+        <p id="resultadoEj1"></p>
+    </section>
+    <hr>
+    <section>
+        <h1>Ejercicio 2: Lista dinámica con arreglo</h1>
+        <input type="text" id="textoItem" placeholder="Escribe algo">
+        <button onclick="agregarItem()">Agregar</button>
+
+        <ol id="miLista">
+        </ol>
+    </section>
+
+    <script>
+        function sumarDigitos(numero) {
+            let arregloDigitos = [];
+            let temp = numero;
+            while (temp > 0) {
+                let digito = temp % 10;                
+                arregloDigitos.push(digito);
+                temp = Math.floor(temp / 10);
+            }
+            let suma = 0;
+            for (let i = 0; i < arregloDigitos.length; i++) {
+                suma = suma + arregloDigitos[i];
+            }
+            return suma;
+        }    
+        function probarSumaDigitos() {
+            let inputNumero = document.getElementById('numeroInput');
+            let numero = parseInt(inputNumero.value);
+            if (isNaN(numero) || numero <= 0) {
+                document.getElementById('resultadoEj1').innerHTML = " Pon un número entero positivo (mayor que 0), por favor.";
+                return;
+            }   
+            let suma = sumarDigitos(numero);
+            document.getElementById('resultadoEj1').innerHTML = " La suma de los dígitos de " + numero + " es: " + suma;
+        }
+        let miArreglo = [];
+        function agregarItem() {
+            let campoTexto = document.getElementById('textoItem');
+            let nuevoValor = campoTexto.value;
+            miArreglo.push(nuevoValor);
+            let lista = document.getElementById('miLista');
+            lista.innerHTML = "";
+            for (let i = 0; i < miArreglo.length; i++) {
+                let li = document.createElement('li');
+                li.textContent = miArreglo[i];
+                lista.appendChild(li);
+            }
+            campoTexto.value = "";
+        }
+    </script>
+</body>
+</html>
